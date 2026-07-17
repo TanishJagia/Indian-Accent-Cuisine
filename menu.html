@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+  <style>
+    .dropdown-menu {
+      background-color: rgb(170, 6, 6);
+      position: absolute;
+    }
+
+    .dropdown-item {
+      color: gold;
+    }
+
+    .navbar-brand {
+      background-color: rgb(170, 6, 6);
+      color: gold;
+    }
+
+    .navbar-nav .nav-link {
+      color: gold;
+    }
+
+    .navbar-collapse {
+      background-color: rgb(170, 6, 6);
+    }
+
+    .container-fluid {
+      background-color: rgb(170, 6, 6);
+      color: gold;
+    }
+
+    .navbar-nav .nav-link.active {
+
+      color: gold;
+
+      background-color: rgb(170, 6, 6);
+
+      border-radius: 5px;
+
+      font-weight: bold;
+    }
+
+    .navbar-toggler {
+      background-color: gold;
+    }
+
+    .footer {
+      background: rgb(170, 6, 6);
+      /* Deep Red */
+      color: gold;
+      /* Gold Text */
+      padding: 45px 0 20px;
+      border-top: 4px solid gold;
+    }
+
+    .footer h2 {
+      color: gold;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .footer p {
+      margin: 6px 0;
+      font-size: 16px;
+    }
+
+    .footer a {
+      color: gold;
+      text-decoration: none;
+      transition: .3s;
+      margin: 0 5px;
+    }
+
+    .footer a:hover {
+      color: gold;
+    }
+
+    .footer hr {
+      border-color: gold;
+      opacity: .6;
+    }
+
+    .footer .d-flex p {
+      margin: 0;
+      font-size: 15px;
+    }
+     body {
+      background-color: rgb(170, 6, 6);
+      text-align: center;
+      color: gold;
+    }
+    body{
+    background:#b30000;
+}
+
+:root {
+            --primary-color: #4a1525;
+            --secondary-color: #c5a059;
+            --text-dark: #333333;
+            --bg-light: #faf8f5;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 20px;
+            overflow-x: auto; /* Allow horizontal scrolling if screen is too narrow */
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            border-bottom: 3px double var(--secondary-color);
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: var(--secondary-color);
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        /* Displays all menu columns side-by-side in a horizontal row */
+        .menu-row-container {
+            display: flex;
+            gap: 30px;
+            max-width: 100%;
+            padding-bottom: 20px;
+            align-items: flex-start;
+        }
+
+        .category-column {
+            flex: 1;
+            min-width: 300px; /* Ensures columns don't squash too small */
+            background: rgba(255, 255, 255, 0.5);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        .category-title {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 8px;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .menu-cards-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .menu-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .item-image-wrapper {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .item-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .item-details {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .item-name {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            padding-right: 10px;
+        }
+
+        .item-price {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .item-rating {
+            color: #ffb100;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .item-description {
+            font-size: 0.9rem;
+            color: #666;
+            flex-grow: 1;
+        }
+        #full-menu-link {
+color:gold;
+text-decoration:none;
+background-color:rgb(170, 6, 6);
+font-size:30px;
+border-radius:5px;
+border:2px solid gold;
+        }
+          #full-menu-link:hover {
+color:rgb(170, 6, 6);
+text-decoration:underline;
+background-color:gold;
+font-size:30px;
+border-radius:5px;
+border:2px solid rgb(170, 6, 6);
+        }
+  </style>
+
+
+
+
+
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html"><img src="logo.png" alt="Logo" width="30" height="24"> Indian Accent
+        Cuisine</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="menu.html">Menu</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="orderdropdown" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              Order Online
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="orderdropdown">
+              <li><a class="dropdown-item" href="about.html">About Us</a></li>
+              <li><a class="dropdown-item" href="contact us.html">Contact Us</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" href="reviews.html">Reviews</a></li>
+            </ul>
+          </li>
+
+        </ul>
+
+        </form>
+      </div>
+    </div>
+  </nav>
+  <div class="menu-row-container">
+
+        <section class="category-column">
+            <h2 class="category-title">Chat</h2>
+            <div class="menu-cards-list">
+                
+                <div class="menu-card">
+                    <div class="item-image-wrapper">
+                        <img src="images/atraangi.jpeg" alt="Atrangi Chaat Pakodi">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-header">
+                            <span class="item-name">Atrangi Chaat Pakodi</span>
+                            <span class="item-price">$9.59</span>
+                        </div>
+                        <div class="item-rating">★★★★★ 4.8</div>
+                        <p class="item-description">Delicious Indian chat made with crunchy lentil dumpling with toppings & spicy chutney.</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="item-image-wrapper">
+                        <img src="images/dahi bhalle.jpeg" alt="Dahi Bhalle">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-header">
+                            <span class="item-name">Dahi Bhalle</span>
+                            <span class="item-price">$9.59</span>
+                        </div>
+                        <div class="item-rating">★★★★☆ 4.6</div>
+                        <p class="item-description">Fried soft & fluffy lentil balls which melt in the mouth, served with yogurt sauce, tamarind, and mint chutney.</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="item-image-wrapper">
+                        <img src="images/Pani Puri.jpg" alt="Pani Puri">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-header">
+                            <span class="item-name">Pani Puri</span>
+                            <span class="item-price">$9.59</span>
+                        </div>
+                        <div class="item-rating">★★★★★ 4.9</div>
+                        <p class="item-description">World famous Indian street snack. Crisp spheres filled with potatoes, chickpeas, and spiced mint water.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="category-column">
+            <h2 class="category-title">Vegetarian</h2>
+            <div class="menu-cards-list">
+                
+                <div class="menu-card">
+                    <div class="item-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80" alt="Paneer Makhani">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-header">
+                            <span class="item-name">Paneer Makhani</span>
+                            <span class="item-price">$18.99</span>
+                        </div>
+                        <div class="item-rating">★★★★★ 4.7</div>
+                        <p class="item-description">Soft and mellow paneer cubes cooked in rich, creamy spiced tomato and cashew gravy.</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="item-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=600&q=80" alt="Malai Kofta">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-header">
+                            <span class="item-name">Malai Kofta</span>
+                            <span class="item-price">$18.99</span>
+                        </div>
+                        <div class="item-rating">★★★★★ 4.8</div>
+                        <p class="item-description">Soft cottage cheese and potato dumplings dipped in a rich, mild, and creamy cashew sauce.</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="item-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80" alt="Daal Makhani">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-header">
+                            <span class="item-name">Daal Makhani</span>
+                            <span class="item-price">$16.99</span>
+                        </div>
+                        <div class="item-rating">★★★★☆ 4.5</div>
+                        <p class="item-description">Slow-cooked black lentils and kidney beans simmered overnight with butter, cream, and spices.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="category-column">
+            <h2 class="category-title">Main - Chicken</h2>
+            <div class="menu-cards-list">
+                
+                <div class="menu-card">
+                    <div class="item-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80" alt="Murg Delight">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-header">
+                            <span class="item-name">Murg Delight</span>
+                            <span class="item-price">$22.59</span>
+                        </div>
+                        <div class="item-rating">★★★★★ 4.9</div>
+                        <p class="item-description">Chef's signature chicken recipe slowly cooked in an extraordinarily luxurious spiced sauce.</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="item-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80" alt="Lajawab Murg Romanchak">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-header">
+                            <span class="item-name">Lajawab Murg Romanchak</span>
+                            <span class="item-price">$22.59</span>
+                        </div>
+                        <div class="item-rating">★★★★★ 4.7</div>
+                        <p class="item-description">Tender chicken tossed with colorful capsicum, onions, fresh tomatoes, and rich cashew gravy.</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="item-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80" alt="Butter Chicken">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-header">
+                            <span class="item-name">Butter Chicken</span>
+                            <span class="item-price">$18.59</span>
+                        </div>
+                        <div class="item-rating">★★★★★ 4.9</div>
+                        <p class="item-description">Tender roasted tandoori chicken simmered in a rich, buttery, and sweet-savory tomato-cream sauce.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="category-column">
+            <h2 class="category-title">Rice</h2>
+            <div class="menu-cards-list">
+                
+                <div class="menu-card">
+                    <div class="item-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=600&q=80" alt="Biryani">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-header">
+                            <span class="item-name">Biryani (Meat/Veg)</span>
+                            <span class="item-price">$16.99</span>
+                        </div>
+                        <div class="item-rating">★★★★★ 4.8</div>
+                        <p class="item-description">Fragrant long-grain basmati rice cooked with choice aromatic spices, herbs, and slow-cooked meat.</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="item-image-wrapper">
+                        <img src="images/kashmiri pulao.jpg" alt="Kashmiri Pulao">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-header">
+                            <span class="item-name">Kashmiri Pulao</span>
+                            <span class="item-price">$5.99</span>
+                        </div>
+                        <div class="item-rating">★★★★☆ 4.4</div>
+                        <p class="item-description">Sweet and aromatic basmati rice cooked and garnished with exotic saffron, dried fruits, and nuts.</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="item-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1541832676-9b763b0239ab?auto=format&fit=crop&w=600&q=80" alt="Coconut Rice">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-header">
+                            <span class="item-name">Coconut Rice</span>
+                            <span class="item-price">$6.99</span>
+                        </div>
+                        <div class="item-rating">★★★★☆ 4.3</div>
+                        <p class="item-description">Mildly sweet, aromatic basmati rice cooked with coconut milk and toasted mustard seeds.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+<a id="full-menu-link" href="https://indianaccentcuisine.com.au/wp-content/uploads/2026/06/Indian-Accent-menu-updated.pdf" >
+    View Full Menu
+</a>
+  <footer class="footer mt-5">
+    <div class="container">
+      <div class="row text-center text-lg-start">
+        <div class="col-lg-3 ">
+          <h2>
+            Indian Accent Cuisine<br>
+
+          </h2>
+          <p> 254 Broadway , Resevoir VIC 3073</p>
+          <p>📞 0370096133</p>
+          <p>✉ bookingsatindianaccent@gmail.com</p>
+        </div>
+        <div class="col-lg-3 text-center ">
+          <h2>
+            Opening Hours<br>
+           
+          </h2>
+          <p> Monday - Friday: 4:30 PM - 10:30 PM<br>
+            Saturday - Sunday: 12:00 PM - 10:30 PM</p>
+        </div>
+        <div class="col-lg-3 text-center ">
+          <h2>Social Media Handles
+          </h2>
+          <a href="
+https://www.facebook.com/indianaccentcuisine/"> <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUvvWX2Fnj0jcFHOlzfFFP0V2c7EaV7ko0G6vlAAkWEg&s=10"
+              alt="Facebook" width="30" height="24"></a>
+          <a href="
+https://www.instagram.com/indianaccentreservoir/"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQx9iCnoWNr47HoCH-oba-jF9imvwKUoq_DAPm7ohNBxQ&s=10
+
+" alt="Instagram" width="30" height="24"></a>
+        </div>
+        <div class="col-lg-3 text-center ">
+          <h2>Made with ❤ by Tanish Jagia
+          </h2>
+
+        </div>
+       
+      </div>
+       <div class="row text-center ">
+          <h2>© 2026 Indian Accent Cuisine
+          </h2>
+        </div>
+    </div>
+
+  </footer>
+
+</body>
+
+</html>
