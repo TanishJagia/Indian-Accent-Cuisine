@@ -115,6 +115,112 @@ padding: 40px 0;
 background-color: rgb(170, 6, 6); /* Optional background */
 
 }
+/* ==========================
+        Rating Section
+========================== */
+
+.rating-title{
+    display:block;
+    text-align:center;
+    color:#FFD700;
+    font-size:22px;
+    font-weight:bold;
+    font-family:Georgia, serif;
+    margin:25px 0;
+    letter-spacing:1px;
+}
+
+.rating-section{
+    width:75%;
+    margin:auto;
+}
+
+.rating-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:#9b1b00;
+    border:2px solid #d4af37;
+    border-radius:12px;
+
+    padding:15px 25px;
+    margin-bottom:18px;
+
+    transition:.3s;
+}
+
+.rating-item:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 18px rgba(0,0,0,.35);
+    background:#a81f04;
+}
+
+.rating-item span{
+    color:#FFD700;
+    font-size:18px;
+    font-weight:bold;
+    font-family:Georgia, serif;
+}
+
+/* ==========================
+          Stars
+========================== */
+
+.stars{
+    display:flex;
+    flex-direction:row-reverse;
+}
+
+.stars input{
+    display:none;
+}
+
+.stars label{
+    font-size:32px;
+    color:#d9d9d9;
+    cursor:pointer;
+    margin-left:5px;
+    transition:.25s;
+}
+
+.stars label:hover,
+.stars label:hover~label{
+    color:#FFD700;
+    transform:scale(1.15);
+    text-shadow:0 0 10px gold;
+}
+
+.stars input:checked~label{
+    color:#FFD700;
+    text-shadow:0 0 10px gold;
+}
+
+/* ==========================
+       Mobile Responsive
+========================== */
+
+@media(max-width:768px){
+
+    .rating-section{
+        width:95%;
+    }
+
+    .rating-item{
+        flex-direction:column;
+        text-align:center;
+        gap:12px;
+        padding:18px;
+    }
+
+    .rating-item span{
+        font-size:20px;
+    }
+
+    .stars label{
+        font-size:30px;
+    }
+}
 
 </style>
 
@@ -163,7 +269,96 @@ background-color: rgb(170, 6, 6); /* Optional background */
       </div>
     </div>
   </nav>
+  <form>
 
+        <div class="form-group">
+            <label>Enter Name</label>
+            <div class="input-box">
+                <input type="text" placeholder="Enter Name">
+                <i class="fa-solid fa-user"></i>
+            </div>
+        </div>
+
+
+
+                <input type="radio" id="amb5" name="ambience" value="5">
+                <label for="amb5">&#9733;</label>
+
+                <input type="radio" id="amb4" name="ambience" value="4">
+                <label for="amb4">&#9733;</label>
+
+                <input type="radio" id="amb3" name="ambience" value="3">
+                <label for="amb3">&#9733;</label>
+
+                <input type="radio" id="amb2" name="ambience" value="2">
+                <label for="amb2">&#9733;</label>
+
+                <input type="radio" id="amb1" name="ambience" value="1">
+                <label for="amb1">&#9733;</label>
+            </div>
+        </div>
+
+        <!-- Service -->
+        <div class="rating-item">
+            <span>Service</span>
+
+            <div class="stars">
+                <input type="radio" id="ser5" name="service" value="5">
+                <label for="ser5">&#9733;</label>
+
+                <input type="radio" id="ser4" name="service" value="4">
+                <label for="ser4">&#9733;</label>
+
+                <input type="radio" id="ser3" name="service" value="3">
+                <label for="ser3">&#9733;</label>
+
+                <input type="radio" id="ser2" name="service" value="2">
+                <label for="ser2">&#9733;</label>
+
+                <input type="radio" id="ser1" name="service" value="1">
+                <label for="ser1">&#9733;</label>
+            </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="rating-item">
+            <span>Experience</span>
+
+            <div class="stars">
+                <input type="radio" id="exp5" name="experience" value="5">
+                <label for="exp5">&#9733;</label>
+
+                <input type="radio" id="exp4" name="experience" value="4">
+                <label for="exp4">&#9733;</label>
+
+                <input type="radio" id="exp3" name="experience" value="3">
+                <label for="exp3">&#9733;</label>
+
+                <input type="radio" id="exp2" name="experience" value="2">
+                <label for="exp2">&#9733;</label>
+
+                <input type="radio" id="exp1" name="experience" value="1">
+                <label for="exp1">&#9733;</label>
+            </div>
+        </div>
+
+    </div>
+</div>
+     
+
+        <div class="form-group">
+            <label>Message</label>
+            <div class="input-box">
+                <textarea placeholder="Type Message here..."></textarea>
+                <i class="fa-solid fa-comment textarea-icon"></i>
+            </div>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Submit
+        </button>
+
+    </form>
   <footer class="footer mt-5">
     <div class="container ">
       <div class="row text-center text-lg-start">
